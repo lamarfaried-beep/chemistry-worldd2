@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شجرة الكيمياء | الكيمياء غير العضوية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #2d1f1b 0%, #160f0d 65%, #0c0807 100%);
+      color: #241714;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+    }
+
+    /* Full-Screen App Frame with Lab Atmosphere */
+    .app-frame {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(168, 78, 90, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(232, 178, 84, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 50% 62%, rgba(105, 52, 60, 0.18) 0%, transparent 50%),
+        linear-gradient(180deg, #1a110f 0%, #2a1c18 42%, #221613 76%, #130c0a 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Warm Parchment Card */
+    .parchment-card {
+      background: linear-gradient(145deg, #f3e6d8 0%, #e6d2bc 58%, #dac2a7 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 250, 244, 0.82);
+      border: 1.5px solid rgba(255, 240, 220, 0.75);
+    }
+
+    /* Oval Badge (دائرة بيضاوية للعنوان) */
+    .oval-badge {
+      background: linear-gradient(135deg, #f6eadc 0%, #e4cfb7 100%);
+      border-radius: 42% 58% 48% 52% / 56% 42% 58% 44%;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 2px 5px rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(255, 244, 228, 0.85);
+    }
+
+    /* Burgundy / Plum Pill Accent */
+    .burgundy-pill {
+      background: linear-gradient(135deg, #69343c 0%, #492128 100%);
+      border: 1.5px solid rgba(242, 196, 185, 0.65);
+      box-shadow: 0 6px 18px rgba(32, 10, 14, 0.55), 0 0 12px rgba(180, 105, 95, 0.25);
+    }
+
+    /* Warm Gold Marker Highlight */
+    .marker-highlight {
+      background: linear-gradient(104deg, rgba(232, 178, 84, 0) 0.9%, rgba(232, 178, 84, 0.85) 2.4%, rgba(248, 206, 122, 0.78) 95%, rgba(232, 178, 84, 0) 98%);
+      padding: 0 5px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* Glowing CTA Button */
+    .cta-glow-btn {
+      background: linear-gradient(180deg, #582830 0%, #3a181e 100%);
+      border: 2.5px solid #f2d29b;
+      box-shadow: 0 0 18px rgba(232, 178, 84, 0.45), 0 0 34px rgba(105, 52, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-glow-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 24px rgba(232, 178, 84, 0.68), 0 0 42px rgba(105, 52, 60, 0.5);
+    }
+
+    .cta-glow-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Page Transitions */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .page-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .float-slow {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    .float-delay {
+      animation: gentleFloat 5.2s ease-in-out 1.2s infinite;
+    }
+
+    /* Drawer Menu */
+    .drawer-overlay {
+      background: rgba(10, 6, 5, 0.72);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(180deg, #241714 0%, #140d0b 100%);
+      border-inline-start: 1px solid rgba(255, 235, 210, 0.14);
+    }
+
+    html[dir="rtl"] .drawer-panel.closed {
+      transform: translateX(100%);
+    }
+    html[dir="ltr"] .drawer-panel.closed {
+      transform: translateX(-100%);
+    }
+
+    /* Language Toggle Pill */
+    .lang-toggle {
+      background: rgba(255, 240, 220, 0.1);
+      border: 1px solid rgba(242, 210, 155, 0.5);
+      color: #f2d29b;
+      transition: all 0.2s ease;
+    }
+    .lang-toggle:hover {
+      background: rgba(255, 240, 220, 0.2);
+      border-color: #f2d29b;
+    }
+
+    /* Center Modal / Message Popups */
+    .modal-backdrop {
+      background: rgba(10, 6, 5, 0.8);
+      backdrop-filter: blur(5px);
+      transition: opacity 0.22s ease;
+    }
+    .modal-card {
+      background: linear-gradient(155deg, #f6ebe0 0%, #e7d3bc 100%);
+      border: 2px solid #e6be7a;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      transition: transform 0.22s ease;
+    }
+
+    /* Fit-to-Phone Periodic Table Grid (All 18 columns visible without getting cut off) */
+    .pt-table-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(0, 1fr));
+      gap: 2px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .pt-table-grid {
+        gap: 4px;
+      }
+    }
+
+    .pt-empty {
+      min-height: 30px;
+    }
+
+    @media (min-width: 640px) {
+      .pt-empty {
+        min-height: 44px;
+      }
+    }
+
+    .pt-cell {
+      border-radius: 4px;
+      padding: 2px 0;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      user-select: none;
+      min-height: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .pt-cell {
+        border-radius: 7px;
+        padding: 3px 2px;
+        min-height: 46px;
+        line-height: 1.1;
+      }
+    }
+
+    .pt-cell:hover {
+      transform: translateY(-2px) scale(1.14);
+      z-index: 15;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+      border-color: #ffffff;
+    }
+
+    /* Color Categories */
+    .cat-alkali { background: linear-gradient(155deg, #e11d48 0%, #9f1239 100%); }
+    .cat-alkaline { background: linear-gradient(155deg, #ea580c 0%, #9a3412 100%); }
+    .cat-transition { background: linear-gradient(155deg, #ca8a04 0%, #854d0e 100%); }
+    .cat-post { background: linear-gradient(155deg, #16a34a 0%, #166534 100%); }
+    .cat-metalloid { background: linear-gradient(155deg, #0d9488 0%, #115e59 100%); }
+    .cat-nonmetal { background: linear-gradient(155deg, #2563eb 0%, #1e40af 100%); }
+    .cat-noble { background: linear-gradient(155deg, #9333ea 0%, #6b21a8 100%); }
+
+    .tap-hint {
+      color: #ead7c2;
+      opacity: 0.85;
+      font-size: 10.5px;
+      text-align: center;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame" id="appFrame">
+
+    <!-- Slide-out Navigation Drawer -->
+    <div id="drawerOverlay" class="drawer-overlay fixed inset-0 z-50 opacity-0 pointer-events-none flex justify-start">
+      <div id="drawerPanel" class="drawer-panel closed w-64 h-full p-5 text-white flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-white/15">
+            <div class="flex items-center gap-2">
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                <path d="M14 5H22M15 5V13L8 27C7.2 28.6 8.3 30.5 10.1 30.5H25.9C27.7 30.5 28.8 28.6 28 27L21 13V5" stroke="#f5e9dc" stroke-width="2" stroke-linecap="round"/>
+                <path d="M11 22.5H25L27.5 27.5C27.9 28.3 27.3 29.2 26.4 29.2H9.6C8.7 29.2 8.1 28.3 8.5 27.5L11 22.5Z" fill="#9c4854"/>
+                <circle cx="15" cy="25.5" r="1.5" fill="#f2d29b"/>
+                <circle cx="20.5" cy="27" r="1.2" fill="#f2d29b"/>
+              </svg>
+              <span class="font-extrabold text-lg" data-i18n="appName">شجرة الكيمياء</span>
+            </div>
+            <button id="closeDrawerBtn" class="p-2 rounded-full hover:bg-white/10 transition" aria-label="Close menu">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <nav class="mt-6 space-y-3">
+            <button data-nav="home" class="drawer-nav-btn w-full text-start flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 transition font-bold">
+              <span>🏠</span>
+              <span data-i18n="navHome">الصفحة الرئيسية</span>
+            </button>
+            <button data-nav="explore" class="drawer-nav-btn w-full text-start flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/15 transition font-bold">
+              <span>⚛️</span>
+              <span data-i18n="navExplore">الجدول الدوري واكتشف</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="text-xs text-white/65 text-center border-t border-white/10 pt-3" data-i18n="drawerFooter">
+          الكيمياء غير العضوية • عناصر الكون من حولنا
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Scientific Info Modal (For Home Cards) -->
+    <div id="infoModal" class="modal-backdrop fixed inset-0 z-50 opacity-0 pointer-events-none flex items-center justify-center p-4">
+      <div class="modal-card w-full max-w-[380px] rounded-3xl p-5 text-[#211411] relative scale-95" id="infoModalCard">
+        <button id="closeModalBtn" class="absolute top-3.5 end-3.5 w-8 h-8 rounded-full bg-[#582830]/15 hover:bg-[#582830]/25 text-[#492128] flex items-center justify-center font-bold transition" aria-label="Close">
+          ✕
+        </button>
+        <div class="flex items-center gap-2.5 mb-2">
+          <span id="modalIcon" class="text-2xl">🧪</span>
+          <div>
+            <h3 id="modalTitle" class="font-black text-lg text-[#1b1210] leading-tight">Title</h3>
+            <span id="modalFormula" class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#582830] text-[#fff6ea] mt-0.5" dir="ltr">Formula</span>
+          </div>
+        </div>
+        <p id="modalCategory" class="text-xs font-extrabold text-[#69343c] mb-2"></p>
+        <p id="modalDesc" class="text-sm font-semibold text-[#2a1b17] leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- Center Element Message Popup (When Clicking Any Element in Periodic Table) -->
+    <div id="elementModal" class="modal-backdrop fixed inset-0 z-50 opacity-0 pointer-events-none flex items-center justify-center p-4">
+      <div id="elementModalCard" class="modal-card w-full max-w-[390px] rounded-3xl p-5 text-[#211411] relative scale-95">
+        <button id="closeElementModalBtn" class="absolute top-3.5 end-3.5 w-9 h-9 rounded-full bg-[#582830] text-[#fff6ea] hover:bg-[#421c22] flex items-center justify-center font-black text-base shadow-md transition" aria-label="Close">
+          ✕
+        </button>
+
+        <div class="flex items-center gap-3 pe-10 border-b border-[#582830]/15 pb-3 mb-3">
+          <div id="elModalBadge" class="w-14 h-14 rounded-2xl cat-alkali text-white flex flex-col items-center justify-center shadow-md shrink-0">
+            <span id="elModalNumTop" class="text-[10px] font-bold leading-none opacity-90">11</span>
+            <span id="elModalSymbol" class="text-2xl font-black leading-tight">Na</span>
+          </div>
+          <div class="text-start">
+            <h3 id="elModalName" class="text-lg font-black text-[#1b1210] leading-tight">الصوديوم</h3>
+            <span id="elModalType" class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#e2c9ac] text-[#582830] mt-1">فلز قلوي</span>
+            <div class="text-xs font-extrabold text-[#492128] mt-1">
+              <span data-i18n="atomicNumberLabel">العدد الذري</span>: <span id="elModalNum" dir="ltr">11</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 text-start">
+          <div class="bg-[#fbf3ea]/90 rounded-2xl p-3 border border-[#582830]/10">
+            <div class="text-xs font-black text-[#582830] mb-1 flex items-center gap-1.5">
+              <span>🔬</span>
+              <span data-i18n="usesLabel">استخداماته</span>
+            </div>
+            <p id="elModalUses" class="text-xs sm:text-[13px] font-bold text-[#241714] leading-relaxed"></p>
+          </div>
+
+          <div class="bg-[#fbf3ea]/90 rounded-2xl p-3 border border-[#582830]/10">
+            <div class="text-xs font-black text-[#582830] mb-1 flex items-center gap-1.5">
+              <span>🌍</span>
+              <span data-i18n="whereInLifeLabel">أين نجده في حياتنا؟</span>
+            </div>
+            <p id="elModalLife" class="text-xs sm:text-[13px] font-bold text-[#241714] leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: HOME PAGE (الصفحة الرئيسية)         -->
+    <!-- ========================================== -->
+    <main id="page-home" class="page-view active">
+      <header class="flex items-center justify-between px-3 py-3 bg-[#140d0b]/92 border-b border-white/10 sticky top-0 z-30 backdrop-blur-sm">
+        <button class="lang-toggle px-2.5 py-1 rounded-full flex items-center gap-1 text-xs font-extrabold shrink-0" aria-label="Switch Language">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span class="lang-label">EN</span>
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+            <path d="M14 5H22M15 5V13L8 27C7.2 28.6 8.3 30.5 10.1 30.5H25.9C27.7 30.5 28.8 28.6 28 27L21 13V5" stroke="#f5e9dc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 22H25L27.4 27C27.9 28.1 27.1 29.3 25.9 29.3H10.1C8.9 29.3 8.1 28.1 8.6 27L11 22Z" fill="url(#flaskInorg)"/>
+            <circle cx="15" cy="25" r="1.4" fill="#f2d29b"/>
+            <circle cx="21" cy="26.5" r="1.1" fill="#f2d29b"/>
+            <defs>
+              <linearGradient id="flaskInorg" x1="18" y1="22" x2="18" y2="29.3" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a84e5a"/>
+                <stop offset="1" stop-color="#582830"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1 class="text-white font-extrabold text-lg tracking-tight" data-i18n="appName">شجرة الكيمياء</h1>
+          <svg class="w-4 h-4 text-[#e8b254]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.2 9.4L21.5 12L14.2 14.6L12 22L9.8 14.6L2.5 12L9.8 9.4L12 2Z"/>
+          </svg>
+        </div>
+
+        <button class="open-drawer-btn p-2 rounded-xl text-[#ead7c2] hover:bg-white/10 transition" aria-label="Open Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Hero Section with Lab Background Illustrations & Oval Title -->
+      <section class="relative px-4 pt-6 pb-6 overflow-hidden">
+        <svg class="absolute top-2 left-2 w-24 h-28 opacity-25 pointer-events-none" viewBox="0 0 110 130" fill="none">
+          <path d="M22 18H44M26 18V44L10 86C7.5 92.5 12.2 99.5 19.2 99.5H46.8C53.8 99.5 58.5 92.5 56 86L40 44V18" stroke="#e6ccb2" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M15 74H51L55 86C56.8 91 53.1 96.5 47.7 96.5H18.3C12.9 96.5 9.2 91 11 86L15 74Z" fill="#a84e5a" fill-opacity="0.45"/>
+          <polygon points="82,22 102,34 102,58 82,70 62,58 62,34" stroke="#f2d29b" stroke-width="2.5"/>
+          <line x1="82" y1="22" x2="82" y2="70" stroke="#f2d29b" stroke-width="1.5" stroke-dasharray="4 3"/>
+        </svg>
+
+        <svg class="absolute top-6 right-2 w-24 h-24 opacity-25 pointer-events-none" viewBox="0 0 100 100" fill="none">
+          <circle cx="52" cy="48" r="7" fill="#e8b254"/>
+          <ellipse cx="52" cy="48" rx="34" ry="13" transform="rotate(25 52 48)" stroke="#f5e9dc" stroke-width="2.2"/>
+          <ellipse cx="52" cy="48" rx="34" ry="13" transform="rotate(-35 52 48)" stroke="#f5e9dc" stroke-width="2.2"/>
+          <polygon points="18,74 30,62 42,74 30,88" fill="#a84e5a" fill-opacity="0.5" stroke="#f2d29b" stroke-width="1.8"/>
+        </svg>
+
+        <div class="relative z-10 flex items-center justify-center">
+          <div class="oval-badge relative px-7 py-5 text-center mx-auto max-w-[290px] w-full">
+            <span class="absolute -top-3 start-4 w-7 h-7 rounded-full bg-[#69343c] border-2 border-[#f6eadc] shadow flex items-center justify-center text-xs float-slow">⚗️</span>
+            <span class="absolute -top-2 end-4 px-2 py-0.5 rounded-full bg-[#2b1d19] border border-[#f2d29b]/60 text-[#f2d29b] text-[10px] font-black shadow" dir="ltr">NaCl</span>
+            <span class="absolute -bottom-2.5 start-5 px-2 py-0.5 rounded-full bg-[#2b1d19] border border-[#f2d29b]/60 text-[#f2d29b] text-[10px] font-black shadow" dir="ltr">H₂O</span>
+            <span class="absolute -bottom-3 end-4 w-7 h-7 rounded-full bg-[#492128] border-2 border-[#f6eadc] shadow flex items-center justify-center text-xs float-delay">💎</span>
+
+            <div class="flex items-center justify-center gap-2.5">
+              <div class="text-center leading-tight">
+                <div class="text-[26px] sm:text-[28px] font-black text-[#211411] tracking-tight" data-i18n="heroWord1">الكيمياء</div>
+                <div class="text-[25px] sm:text-[27px] font-black text-[#582830] tracking-tight -mt-0.5" data-i18n="heroWord2">غير العضوية</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-20 flex justify-center mt-3">
+          <div class="burgundy-pill relative px-5 py-1.5 rounded-full text-white font-bold text-xs sm:text-sm text-center">
+            <span data-i18n="heroSubtitle">عناصر الجدول الدوري والمعادن... أساس الكون والمادة!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Amazing Fact Card -->
+      <section class="px-4 mt-2 relative">
+        <div class="relative pt-4 max-w-4xl mx-auto">
+          <div class="absolute top-0 start-4 z-20 burgundy-pill px-4 py-1 rounded-full flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#f2d29b]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+            <span class="text-white font-extrabold text-sm" data-i18n="amazingFactTitle">معلومة مدهشة !</span>
+          </div>
+
+          <div class="parchment-card rounded-[26px] p-4 sm:p-5 pt-6 flex flex-col sm:flex-row items-center gap-4 cursor-pointer hover:brightness-[1.02] transition" id="supernovaCard">
+            <div class="flex-1 text-start">
+              <p class="text-[#211411] font-bold text-[13px] sm:text-[13.5px] leading-relaxed" data-i18n-html="homeFactMain">
+                في كل مرة تمسك فيها هاتفك الذكي، فأنت تحمل بين يديك أجزاءً من نجوم ماتت وانفجرت قبل مليارات السنين! العناصر غير العضوية النادرة داخل شاشة وبطارية هاتفك تكونت في لحظات عنيفة تُسمى <span class="marker-highlight font-black text-[#1b1210]">"المستعرات العظمى"</span> (انفجار النجوم العملاقة)، لدرجة أن هاتفاً واحداً فقط يحتوي على أكثر من <strong class="text-[#582830]">60 عنصراً كيميائياً مختلفاً</strong>—أي أكثر من نصف الجدول الدوري بأكمله—جمعتها الطبيعة من قلب الفضاء لتستقر في جيبك.
+              </p>
+              <svg class="w-36 h-3 mt-2" viewBox="0 0 120 12" fill="none">
+                <path d="M4 8C34 2 78 10 116 4" stroke="#69343c" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="w-28 h-28 shrink-0 relative flex flex-col items-center justify-center">
+              <div class="absolute inset-0 rounded-full" style="background: radial-gradient(circle, rgba(168,78,90,0.22) 0%, rgba(232,178,84,0.25) 55%, transparent 75%);"></div>
+              <svg class="w-24 h-24 relative z-10 float-slow" viewBox="0 0 100 100" fill="none">
+                <rect x="30" y="14" width="40" height="72" rx="7" fill="#2b1d19" stroke="#582830" stroke-width="3"/>
+                <rect x="34" y="20" width="32" height="54" rx="3" fill="#f5e9dc"/>
+                <circle cx="50" cy="36" r="8" fill="#69343c" fill-opacity="0.18"/>
+                <path d="M50 28L52 34L58 36L52 38L50 44L48 38L42 36L48 34L50 28Z" fill="#69343c"/>
+                <text x="50" y="56" text-anchor="middle" fill="#211411" font-weight="900" font-size="11">60+</text>
+                <text x="50" y="67" text-anchor="middle" fill="#582830" font-weight="800" font-size="7.5">ELEMENTS</text>
+                <circle cx="50" cy="80" r="2.5" fill="#f2d29b"/>
+              </svg>
+              <span class="text-[9.5px] font-black text-[#492128] bg-white/80 px-2 rounded-full -mt-1 z-10" dir="ltr">Li • Co • Si • Au</span>
+            </div>
+          </div>
+          <p class="tap-hint" data-i18n="tapHintFact">💡 اضغط على البطاقة لقراءة تفاصيل أكثر عن عناصر الهواتف الذكية</p>
+        </div>
+      </section>
+
+      <!-- "أين نجدها؟" Section (Single Row of 4 Compact Cards) -->
+      <section class="px-3 sm:px-4 mt-5 max-w-4xl mx-auto">
+        <div class="flex items-center justify-center gap-2 mb-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#e8b254]"></span>
+          <div class="bg-[#160f0d] border border-[#f2d29b]/55 text-white font-extrabold text-base px-6 py-1.5 rounded-full shadow-lg" data-i18n="whereTitle">
+            أين نجدها؟
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#e8b254]"></span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          <div class="where-card parchment-card rounded-2xl p-2 flex flex-col items-center justify-between hover:-translate-y-1 transition cursor-pointer" data-item="waterSalt">
+            <div class="w-full aspect-square rounded-xl bg-[#e5d0b7] flex items-center justify-center p-1">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <path d="M24 12C24 12 13 26 13 35C13 41.1 17.9 46 24 46C30.1 46 35 41.1 35 35C35 26 24 12 24 12Z" fill="#3b82f6"/>
+                <rect x="34" y="28" width="20" height="22" rx="4" fill="#f7efe4" stroke="#69343c" stroke-width="2"/>
+                <circle cx="41" cy="42" r="2" fill="#9c8a78"/>
+                <circle cx="47" cy="44" r="2.2" fill="#9c8a78"/>
+                <circle cx="44" cy="37" r="1.8" fill="#9c8a78"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5 text-center">
+              <span class="text-[11px]">💧</span>
+              <span class="font-extrabold text-[10px] text-[#211411] leading-tight" data-i18n="catWaterSalt">الماء والملح</span>
+            </div>
+          </div>
+
+          <div class="where-card parchment-card rounded-2xl p-2 flex flex-col items-center justify-between hover:-translate-y-1 transition cursor-pointer" data-item="batteries">
+            <div class="w-full aspect-square rounded-xl bg-[#e5d0b7] flex items-center justify-center p-1">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <rect x="14" y="18" width="32" height="28" rx="5" fill="#2b1d19" stroke="#582830" stroke-width="2"/>
+                <rect x="46" y="26" width="5" height="12" rx="2" fill="#e8b254"/>
+                <rect x="19" y="23" width="14" height="18" rx="2.5" fill="#65a30d"/>
+                <path d="M38 25L34 32H40L36 39" stroke="#f2d29b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5 text-center">
+              <span class="text-[11px]">🔋</span>
+              <span class="font-extrabold text-[10px] text-[#211411] leading-tight" data-i18n="catBatteries">البطاريات</span>
+            </div>
+          </div>
+
+          <div class="where-card parchment-card rounded-2xl p-2 flex flex-col items-center justify-between hover:-translate-y-1 transition cursor-pointer" data-item="buildingGlass">
+            <div class="w-full aspect-square rounded-xl bg-[#e5d0b7] flex items-center justify-center p-1">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <rect x="14" y="16" width="22" height="34" rx="3" fill="#8c6d5a" stroke="#2b1d19" stroke-width="2"/>
+                <rect x="19" y="22" width="4" height="4" fill="#f5e9dc"/>
+                <rect x="27" y="22" width="4" height="4" fill="#f5e9dc"/>
+                <rect x="19" y="31" width="4" height="4" fill="#f5e9dc"/>
+                <rect x="27" y="31" width="4" height="4" fill="#f5e9dc"/>
+                <polygon points="46,16 54,32 46,48 38,32" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5 text-center">
+              <span class="text-[11px]">🏗️</span>
+              <span class="font-extrabold text-[10px] text-[#211411] leading-tight" data-i18n="catGlass">البناء والزجاج</span>
+            </div>
+          </div>
+
+          <div class="where-card parchment-card rounded-2xl p-2 flex flex-col items-center justify-between hover:-translate-y-1 transition cursor-pointer" data-item="fertilizers">
+            <div class="w-full aspect-square rounded-xl bg-[#e5d0b7] flex items-center justify-center p-1">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <path d="M32 48V26" stroke="#4d7c0f" stroke-width="3" stroke-linecap="round"/>
+                <path d="M32 34C22 34 16 27 16 19C25 19 32 25 32 34Z" fill="#65a30d"/>
+                <path d="M32 28C41 28 48 22 48 14C39 14 32 20 32 28Z" fill="#84cc16"/>
+                <rect x="12" y="48" width="40" height="7" rx="3.5" fill="#6b4423"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5 text-center">
+              <span class="text-[11px]">🌱</span>
+              <span class="font-extrabold text-[10px] text-[#211411] leading-tight" data-i18n="catFertilizers">الأسمدة</span>
+            </div>
+          </div>
+        </div>
+        <p class="tap-hint" data-i18n="tapHintWhere">💡 اضغط على أي بطاقة لعرض أمثلة وتفاصيل غير عضوية من حياتنا</p>
+      </section>
+
+      <!-- Call-to-Action Button to Page 2 (Periodic Table) -->
+      <section class="relative px-4 mt-7 pb-6 flex items-center justify-center">
+        <button id="goToExploreBtn" class="cta-glow-btn relative z-10 px-8 py-3 rounded-full flex items-center gap-3 text-white font-extrabold text-lg">
+          <span data-i18n="ctaExplore">الجدول الدوري واكتشف</span>
+          <svg class="w-5 h-5 fill-current -scale-x-100" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Footer Box (Page 1) -->
+      <footer class="mt-4 relative overflow-hidden pt-5 pb-6 px-5" style="background: linear-gradient(145deg, #492128 0%, #69343c 44%, #1f1411 100%); border-top-left-radius: 36px; border-top-right-radius: 36px;">
+        <div class="flex flex-col items-end text-right max-w-4xl mx-auto">
+          <div class="mb-2 inline-block">
+            <svg class="w-40 h-auto drop-shadow-md" viewBox="0 0 260 155" fill="none">
+              <path d="M128 38C105 18 76 12 52 14L56 22C78 20 104 26 128 42Z" fill="#188038"/>
+              <path d="M128 42C107 26 82 22 60 24L63 31C83 29 106 34 128 46Z" fill="#0f5c27"/>
+              <path d="M132 38C155 18 184 12 208 14L204 22C182 20 156 26 132 42Z" fill="#7ec8e3"/>
+              <path d="M132 42C153 26 178 22 200 24L197 31C177 29 154 34 132 46Z" fill="#1ca3a3"/>
+              <path d="M54 34C82 32 110 38 128 50V108C106 96 78 92 54 96Z" fill="#7c0a14"/>
+              <path d="M206 34C178 32 150 38 132 50V108C154 96 182 92 206 96Z" fill="#0a4f54"/>
+              <text x="130" y="76" text-anchor="middle" fill="#ffffff" font-family="Cairo, Tajawal, sans-serif" font-weight="900" font-size="28">العربية</text>
+              <text x="176" y="124" text-anchor="middle" fill="#f7e3a1" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="13.5">المدرسة العربية</text>
+              <text x="86" y="124" text-anchor="middle" fill="#ffffff" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="13.5">النموذجية</text>
+              <text x="130" y="142" text-anchor="middle" fill="#e9decb" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.5">ALARABIYA AL NAMOTHJIA SCHOOL</text>
+            </svg>
+          </div>
+
+          <p class="text-white font-extrabold text-[13px] leading-relaxed" data-i18n-html="schoolCredits">
+            عمل الطالبة <span class="text-[#f2d29b]">لمار فريد</span> – الصف الثاني عشر<br />
+            بإشراف المعلمة <span class="text-[#f2d29b]">نهاد سلامة</span>
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: PERIODIC TABLE PAGE (الجدول الدوري) -->
+    <!-- ========================================== -->
+    <main id="page-explore" class="page-view">
+      <header class="flex items-center justify-between px-3 py-3 bg-[#140d0b]/92 border-b border-white/10 sticky top-0 z-30 backdrop-blur-sm">
+        <div class="flex items-center gap-1.5">
+          <button id="backToHomeBtn" class="w-8 h-8 rounded-full bg-[#2b1d19] border border-[#f2d29b]/50 flex items-center justify-center text-[#f5e9dc] hover:bg-[#3d2924] transition" aria-label="Back to Home">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <button class="lang-toggle px-2 py-1 rounded-full flex items-center gap-1 text-[11px] font-extrabold shrink-0" aria-label="Switch Language">
+            <span class="lang-label">EN</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-white font-extrabold text-base" data-i18n="ptPageTitle">الجدول الدوري التفاعلي</span>
+          <span class="text-sm">⚛️</span>
+        </div>
+
+        <button class="open-drawer-btn p-2 rounded-xl text-[#ead7c2] hover:bg-white/10 transition" aria-label="Open Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Oval Title on Page 2 -->
+      <section class="relative px-4 pt-4 pb-2 flex justify-center overflow-hidden">
+        <div class="oval-badge px-6 py-2.5 text-center z-10">
+          <span class="font-black text-lg text-[#211411]" data-i18n="ptOvalTitle">الجدول الدوري للعناصر</span>
+        </div>
+      </section>
+
+      <!-- Big Prominent Tap Notice -->
+      <section class="px-4 mt-2 max-w-4xl mx-auto">
+        <div class="burgundy-pill rounded-2xl px-4 py-3 text-center shadow-lg">
+          <div class="flex items-center justify-center gap-2 text-[#f2d29b] font-black text-sm sm:text-base">
+            <span class="text-lg">👆</span>
+            <span data-i18n="bigTapNotice">تنبيه مهم: اضغط على أي عنصر في الجدول للمزيد من المعلومات!</span>
+          </div>
+          <p class="text-white/90 text-[11px] font-bold mt-1" data-i18n="bigTapSubNotice">
+            ستظهر لك رسالة في منتصف الشاشة فيها الاسم، الرمز، العدد الذري، الاستخدامات، وأين نجده في حياتنا
+          </p>
+        </div>
+      </section>
+
+      <!-- Full Periodic Table Grid (All 18 columns fit cleanly on phone screen) -->
+      <section class="px-1.5 sm:px-4 mt-4 max-w-5xl mx-auto">
+        <div class="parchment-card rounded-[20px] p-2 sm:p-4">
+          <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[9px] sm:text-[10px] font-extrabold text-[#2b1d19] mb-2">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm cat-alkali"></span><span data-i18n="legAlkali">فلزات قلوية</span></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm cat-alkaline"></span><span data-i18n="legAlkaline">قلوية أرضية</span></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm cat-transition"></span><span data-i18n="legTransition">انتقالية</span></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm cat-post"></span><span data-i18n="legPost">بعد انتقالية</span></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm cat-metalloid"></span><span data-i18n="legMetalloid">أشباه فلزات</span></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm cat-nonmetal"></span><span data-i18n="legNonmetal">لافلزات</span></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm cat-noble"></span><span data-i18n="legNoble">غازات نبيلة</span></span>
+          </div>
+
+          <div id="periodicGrid" class="pt-table-grid" dir="ltr"></div>
+        </div>
+      </section>
+
+      <!-- Bottom Return Home Button -->
+      <div class="px-4 mt-7 flex justify-center">
+        <button id="backHomeBottomBtn" class="cta-glow-btn px-7 py-2.5 rounded-full flex items-center gap-2 text-white font-extrabold text-sm">
+          <span>🏠</span>
+          <span data-i18n="backHomeBtn">الرجوع إلى الصفحة الرئيسية</span>
+        </button>
+      </div>
+
+      <!-- Footer Box (Page 2) -->
+      <footer class="mt-6 relative overflow-hidden pt-5 pb-6 px-5" style="background: linear-gradient(145deg, #492128 0%, #69343c 44%, #1f1411 100%); border-top-left-radius: 36px; border-top-right-radius: 36px;">
+        <div class="flex flex-col items-end text-right max-w-4xl mx-auto">
+          <div class="mb-2 inline-block">
+            <svg class="w-40 h-auto drop-shadow-md" viewBox="0 0 260 155" fill="none">
+              <path d="M128 38C105 18 76 12 52 14L56 22C78 20 104 26 128 42Z" fill="#188038"/>
+              <path d="M128 42C107 26 82 22 60 24L63 31C83 29 106 34 128 46Z" fill="#0f5c27"/>
+              <path d="M132 38C155 18 184 12 208 14L204 22C182 20 156 26 132 42Z" fill="#7ec8e3"/>
+              <path d="M132 42C153 26 178 22 200 24L197 31C177 29 154 34 132 46Z" fill="#1ca3a3"/>
+              <path d="M54 34C82 32 110 38 128 50V108C106 96 78 92 54 96Z" fill="#7c0a14"/>
+              <path d="M206 34C178 32 150 38 132 50V108C154 96 182 92 206 96Z" fill="#0a4f54"/>
+              <text x="130" y="76" text-anchor="middle" fill="#ffffff" font-family="Cairo, Tajawal, sans-serif" font-weight="900" font-size="28">العربية</text>
+              <text x="176" y="124" text-anchor="middle" fill="#f7e3a1" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="13.5">المدرسة العربية</text>
+              <text x="86" y="124" text-anchor="middle" fill="#ffffff" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="13.5">النموذجية</text>
+              <text x="130" y="142" text-anchor="middle" fill="#e9decb" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.5">ALARABIYA AL NAMOTHJIA SCHOOL</text>
+            </svg>
+          </div>
+
+          <p class="text-white font-extrabold text-[13px] leading-relaxed" data-i18n-html="schoolCredits">
+            عمل الطالبة <span class="text-[#f2d29b]">لمار فريد</span> – الصف الثاني عشر<br />
+            بإشراف المعلمة <span class="text-[#f2d29b]">نهاد سلامة</span>
+          </p>
+        </div>
+      </footer>
+    </main>
+
+  </div>
+
+  <script>
+    let currentLang = 'ar';
+
+    const i18n = {
+      ar: {
+        appName: 'شجرة الكيمياء',
+        navHome: 'الصفحة الرئيسية',
+        navExplore: 'الجدول الدوري واكتشف',
+        drawerFooter: 'الكيمياء غير العضوية • عناصر الكون من حولنا',
+        heroWord1: 'الكيمياء',
+        heroWord2: 'غير العضوية',
+        heroSubtitle: 'عناصر الجدول الدوري والمعادن... أساس الكون والمادة!',
+        amazingFactTitle: 'معلومة مدهشة !',
+        homeFactMain: 'في كل مرة تمسك فيها هاتفك الذكي، فأنت تحمل بين يديك أجزاءً من نجوم ماتت وانفجرت قبل مليارات السنين! العناصر غير العضوية النادرة داخل شاشة وبطارية هاتفك تكونت في لحظات عنيفة تُسمى <span class="marker-highlight font-black text-[#1b1210]">"المستعرات العظمى"</span> (انفجار النجوم العملاقة)، لدرجة أن هاتفاً واحداً فقط يحتوي على أكثر من <strong class="text-[#582830]">60 عنصراً كيميائياً مختلفاً</strong>—أي أكثر من نصف الجدول الدوري بأكمله—جمعتها الطبيعة من قلب الفضاء لتستقر في جيبك.',
+        tapHintFact: '💡 اضغط على البطاقة لقراءة تفاصيل أكثر عن عناصر الهواتف الذكية',
+        whereTitle: 'أين نجدها؟',
+        tapHintWhere: '💡 اضغط على أي بطاقة لعرض أمثلة وتفاصيل غير عضوية من حياتنا',
+        catWaterSalt: 'الماء والملح',
+        catBatteries: 'البطاريات',
+        catGlass: 'البناء والزجاج',
+        catFertilizers: 'الأسمدة',
+        ctaExplore: 'الجدول الدوري واكتشف',
+        ptPageTitle: 'الجدول الدوري التفاعلي',
+        ptOvalTitle: 'الجدول الدوري للعناصر',
+        bigTapNotice: 'تنبيه مهم: اضغط على أي عنصر في الجدول للمزيد من المعلومات!',
+        bigTapSubNotice: 'ستظهر لك رسالة في منتصف الشاشة فيها الاسم، الرمز، العدد الذري، الاستخدامات، وأين نجده في حياتنا',
+        legAlkali: 'فلزات قلوية',
+        legAlkaline: 'قلوية أرضية',
+        legTransition: 'انتقالية',
+        legPost: 'بعد انتقالية',
+        legMetalloid: 'أشباه فلزات',
+        legNonmetal: 'لافلزات',
+        legNoble: 'غازات نبيلة',
+        atomicNumberLabel: 'العدد الذري',
+        usesLabel: 'استخداماته',
+        whereInLifeLabel: 'أين نجده في حياتنا؟',
+        backHomeBtn: 'الرجوع إلى الصفحة الرئيسية',
+        schoolCredits: 'عمل الطالبة <span class="text-[#f2d29b]">لمار فريد</span> – الصف الثاني عشر<br />بإشراف المعلمة <span class="text-[#f2d29b]">نهاد سلامة</span>'
+      },
+      en: {
+        appName: 'Chemistry Tree',
+        navHome: 'Home Page',
+        navExplore: 'Periodic Table & Explore',
+        drawerFooter: 'Inorganic Chemistry • Elements of Our World',
+        heroWord1: 'Inorganic',
+        heroWord2: 'Chemistry',
+        heroSubtitle: 'Periodic Elements & Metals... Foundations of Matter!',
+        amazingFactTitle: 'Amazing Fact!',
+        homeFactMain: 'Every time you hold your smartphone, you are holding pieces of stars that exploded billions of years ago! Rare inorganic elements inside your phone’s screen and battery were forged in violent <span class="marker-highlight font-black text-[#1b1210]">"Supernovae"</span>—so much so that a single phone contains over <strong class="text-[#582830]">60 different chemical elements</strong>, more than half of the periodic table!',
+        tapHintFact: '💡 Tap this card for more details on smartphone elements',
+        whereTitle: 'Where Do We Find It?',
+        tapHintWhere: '💡 Tap any card for real-life inorganic chemistry examples',
+        catWaterSalt: 'Water & Salt',
+        catBatteries: 'Batteries',
+        catGlass: 'Building & Glass',
+        catFertilizers: 'Fertilizers',
+        ctaExplore: 'Periodic Table & Explore',
+        ptPageTitle: 'Interactive Periodic Table',
+        ptOvalTitle: 'Periodic Table of Elements',
+        bigTapNotice: 'Important Notice: Tap any element in the table for more information!',
+        bigTapSubNotice: 'A centered popup message will show Name, Symbol, Atomic Number, Uses, and Where We Find It',
+        legAlkali: 'Alkali Metals',
+        legAlkaline: 'Alkaline Earth',
+        legTransition: 'Transition',
+        legPost: 'Post-Transition',
+        legMetalloid: 'Metalloids',
+        legNonmetal: 'Nonmetals',
+        legNoble: 'Noble Gases',
+        atomicNumberLabel: 'Atomic Number',
+        usesLabel: 'Uses',
+        whereInLifeLabel: 'Where We Find It in Life?',
+        backHomeBtn: 'Back to Home Page',
+        schoolCredits: 'By student <span class="text-[#f2d29b]">Lamar Farid</span> – Grade 12<br />Supervised by <span class="text-[#f2d29b]">Ms. Nihad Salama</span>'
+      }
+    };
+
+    const modalData = {
+      supernova: {
+        icon: '📱',
+        formula: 'Li • Co • Si • In • Au',
+        ar: {
+          title: 'عناصر النجوم داخل هاتفك الذكي',
+          cat: 'كيمياء غير عضوية كونية',
+          desc: 'تتكون العناصر الثقيلة كالذهب والبلاتين والليثيوم والكوبالت في قلب النجوم والمستعرات العظمى، وتدخل اليوم في البطاريات القابلة للشحن، الشاشات اللمسية، والدوائر الإلكترونية الدقيقة.'
+        },
+        en: {
+          title: 'Star Elements in Your Smartphone',
+          cat: 'Cosmic Inorganic Chemistry',
+          desc: 'Heavy and rare elements like lithium, cobalt, indium, and gold form in stars and supernovae, powering rechargeable batteries, touchscreens, and microchips.'
+        }
+      },
+      waterSalt: {
+        icon: '💧',
+        formula: 'H₂O & NaCl',
+        ar: {
+          title: 'الماء وكلوريد الصوديوم',
+          cat: 'مركبات غير عضوية أساسية',
+          desc: 'الماء مذيب غير عضوي حيوي لا تستمر الحياة بدونه، وكلوريد الصوديوم (ملح الطعام) ملح أيوني ضروري لتوازن السوائل ونقل الإشارات العصبية.'
+        },
+        en: {
+          title: 'Water & Sodium Chloride',
+          cat: 'Essential Inorganic Compounds',
+          desc: 'Water is the universal solvent vital for life, while sodium chloride (table salt) is an ionic salt essential for fluid balance and nerve signaling.'
+        }
+      },
+      batteries: {
+        icon: '🔋',
+        formula: 'LiCoO₂ • Cu • Al',
+        ar: {
+          title: 'البطاريات والمعادن الموصلة',
+          cat: 'كيمياء المعادن والكهرباء',
+          desc: 'تعتمد بطاريات الليثيوم على أكاسيد وأملاح معدنية غير عضوية لتخزين الطاقة، بينما ينقل النحاس والألمنيوم التيار الكهربائي بكفاءة في المنازل والأجهزة.'
+        },
+        en: {
+          title: 'Batteries & Conductive Metals',
+          cat: 'Metals & Electrochemistry',
+          desc: 'Lithium batteries rely on inorganic metal oxides/salts to store energy, while copper and aluminum conduct electricity across homes and devices.'
+        }
+      },
+      buildingGlass: {
+        icon: '🏗️',
+        formula: 'SiO₂ • CaCO₃',
+        ar: {
+          title: 'السيليكا والإسمنت والزجاج',
+          cat: 'مواد غير عضوية إنشائية',
+          desc: 'يُصنع الزجاج أساساً من ثاني أكسيد السيليكون (الرمل النقي)، وتعتمد الخرسانة والإسمنت على مركبات الكالسيوم والسيليكات غير العضوية لبناء المنشآت.'
+        },
+        en: {
+          title: 'Silica, Cement & Glass',
+          cat: 'Structural Inorganic Materials',
+          desc: 'Glass is made mainly from silicon dioxide (quartz sand), while cement and concrete use inorganic calcium and silicate compounds.'
+        }
+      },
+      fertilizers: {
+        icon: '🌱',
+        formula: 'N • P • K (NPK)',
+        ar: {
+          title: 'الأسمدة والمعادن المغذية للتربة',
+          cat: 'كيمياء التربة والزراعة',
+          desc: 'تحتاج النباتات إلى عناصر غير عضوية مثل النيتروجين والفسفور والبوتاسيوم لنمو الجذور والأوراق وإنتاج المحاصيل الغذائية.'
+        },
+        en: {
+          title: 'Fertilizers & Soil Minerals',
+          cat: 'Soil & Agricultural Chemistry',
+          desc: 'Plants rely on inorganic nutrients like nitrogen, phosphorus, and potassium (NPK) for healthy growth and crop production.'
+        }
+      }
+    };
+
+    const ptElements = [
+      { n: 1, s: 'H', r: 1, c: 1, cat: 'nonmetal', ar: { name: 'الهيدروجين', type: 'لافلز', uses: 'إنتاج الأمونيا والوقود النظيف.', life: 'مكوّن أساسي في الماء (H₂O).' }, en: { name: 'Hydrogen', type: 'Nonmetal', uses: 'Ammonia & clean fuel.', life: 'Core part of water (H₂O).' } },
+      { n: 2, s: 'He', r: 1, c: 18, cat: 'noble', ar: { name: 'الهيليوم', type: 'غاز نبيل', uses: 'تبريد المغانط وأجهزة التصوير.', life: 'بالونات الطقس والاحتفالات.' }, en: { name: 'Helium', type: 'Noble Gas', uses: 'Cryo-cooling & MRI.', life: 'Balloons & leak testing.' } },
+
+      { n: 3, s: 'Li', r: 2, c: 1, cat: 'alkali', ar: { name: 'الليثيوم', type: 'فلز قلوي', uses: 'بطاريات الشحن والسبائك الخفيفة.', life: 'بطاريات الهواتف والسيارات الكهربائية.' }, en: { name: 'Lithium', type: 'Alkali Metal', uses: 'Rechargeable batteries.', life: 'Phone & EV batteries.' } },
+      { n: 4, s: 'Be', r: 2, c: 2, cat: 'alkaline', ar: { name: 'البريليوم', type: 'قلوي أرضي', uses: 'سبائك الفضاء والأشعة السينية.', life: 'أدوات دقيقة ومعدات فضائية.' }, en: { name: 'Beryllium', type: 'Alkaline Earth', uses: 'Aerospace alloys & X-ray.', life: 'Precision instruments.' } },
+      { n: 5, s: 'B', r: 2, c: 13, cat: 'metalloid', ar: { name: 'البورون', type: 'شبه فلز', uses: 'الزجاج الحراري والأسمدة.', life: 'أواني الزجاج المقاومة للحرارة.' }, en: { name: 'Boron', type: 'Metalloid', uses: 'Heat-resistant glass.', life: 'Borosilicate glassware.' } },
+      { n: 6, s: 'C', r: 2, c: 14, cat: 'nonmetal', ar: { name: 'الكربون', type: 'لافلز', uses: 'الجرافيت والأقطاب والفولاذ.', life: 'الجرافيت، الألماس، وغاز CO₂.' }, en: { name: 'Carbon', type: 'Nonmetal', uses: 'Graphite, steel & fibers.', life: 'Graphite, diamond & CO₂.' } },
+      { n: 7, s: 'N', r: 2, c: 15, cat: 'nonmetal', ar: { name: 'النيتروجين', type: 'لافلز', uses: 'الأسمدة والتبريد وحفظ المواد.', life: '78% من الهواء وحفظ الأغذية.' }, en: { name: 'Nitrogen', type: 'Nonmetal', uses: 'Fertilizers & food packaging.', life: '78% of Earth’s atmosphere.' } },
+      { n: 8, s: 'O', r: 2, c: 16, cat: 'nonmetal', ar: { name: 'الأكسجين', type: 'لافلز', uses: 'التنفس والاحتراق والمستشفيات.', life: 'الماء والهواء وأكاسيد المعادن.' }, en: { name: 'Oxygen', type: 'Nonmetal', uses: 'Respiration & medical care.', life: 'Water, air & mineral oxides.' } },
+      { n: 9, s: 'F', r: 2, c: 17, cat: 'nonmetal', ar: { name: 'الفلور', type: 'لافلز • هالوجين', uses: 'مركبات الفلورايد والطلاء.', life: 'حماية الأسنان في المعجون.' }, en: { name: 'Fluorine', type: 'Nonmetal', uses: 'Fluoride compounds.', life: 'Toothpaste enamel protection.' } },
+      { n: 10, s: 'Ne', r: 2, c: 18, cat: 'noble', ar: { name: 'النيون', type: 'غاز نبيل', uses: 'اللافتات المضيئة وأنابيب الإنارة.', life: 'الإشارات الضوئية الملونة.' }, en: { name: 'Neon', type: 'Noble Gas', uses: 'Glowing signs & lamps.', life: 'Bright display signage.' } },
+
+      { n: 11, s: 'Na', r: 3, c: 1, cat: 'alkali', ar: { name: 'الصوديوم', type: 'فلز قلوي', uses: 'مركبات الصوديوم ومصابيح الإنارة.', life: 'ملح الطعام (NaCl) وتوازن الجسم.' }, en: { name: 'Sodium', type: 'Alkali Metal', uses: 'Sodium compounds & lamps.', life: 'Table salt (NaCl) & body fluids.' } },
+      { n: 12, s: 'Mg', r: 3, c: 2, cat: 'alkaline', ar: { name: 'المغنيسيوم', type: 'قلوي أرضي', uses: 'سبائك خفيفة ومضادات الحموضة.', life: 'الكلوروفيل في النباتات والمكملات.' }, en: { name: 'Magnesium', type: 'Alkaline Earth', uses: 'Light alloys & antacids.', life: 'Plant chlorophyll & minerals.' } },
+      { n: 13, s: 'Al', r: 3, c: 13, cat: 'post', ar: { name: 'الألمنيوم', type: 'بعد انتقالي', uses: 'الطائرات والنوافذ والتغليف.', life: 'ورق الألمنيوم وعلب المشروبات.' }, en: { name: 'Aluminum', type: 'Post-Transition', uses: 'Aircraft, frames & foil.', life: 'Foil, cans & cookware.' } },
+      { n: 14, s: 'Si', r: 3, c: 14, cat: 'metalloid', ar: { name: 'السيليكون', type: 'شبه فلز', uses: 'الرقائق الإلكترونية والخلايا الشمسية.', life: 'الهواتف، الألواح الشمسية، والزجاج.' }, en: { name: 'Silicon', type: 'Metalloid', uses: 'Chips & solar panels.', life: 'Electronics, solar & sand/glass.' } },
+      { n: 15, s: 'P', r: 3, c: 15, cat: 'nonmetal', ar: { name: 'الفسفور', type: 'لافلز', uses: 'الأسمدة الفوسفاتية والصناعات.', life: 'التربة الزراعية والعظام والأسنان.' }, en: { name: 'Phosphorus', type: 'Nonmetal', uses: 'Phosphate fertilizers.', life: 'Soil nutrients & bones.' } },
+      { n: 16, s: 'S', r: 3, c: 16, cat: 'nonmetal', ar: { name: 'الكبريت', type: 'لافلز', uses: 'حمض الكبريتيك والأسمدة.', life: 'المركبات الكبريتية والمياه المعدنية.' }, en: { name: 'Sulfur', type: 'Nonmetal', uses: 'Sulfuric acid & fertilizers.', life: 'Mineral springs & chemicals.' } },
+      { n: 17, s: 'Cl', r: 3, c: 17, cat: 'nonmetal', ar: { name: 'الكلور', type: 'لافلز • هالوجين', uses: 'تعقيم المياه والمطهرات.', life: 'تنقية المياه وملح الطعام.' }, en: { name: 'Chlorine', type: 'Nonmetal', uses: 'Water purification.', life: 'Clean water & table salt.' } },
+      { n: 18, s: 'Ar', r: 3, c: 18, cat: 'noble', ar: { name: 'الأرجون', type: 'غاز نبيل', uses: 'اللحام وحماية المصابيح والنوافذ العازلة.', life: 'داخل النوافذ المزدوجة والمصابيح.' }, en: { name: 'Argon', type: 'Noble Gas', uses: 'Welding & insulated glass.', life: 'Double-pane windows & bulbs.' } },
+
+      { n: 19, s: 'K', r: 4, c: 1, cat: 'alkali', ar: { name: 'البوتاسيوم', type: 'فلز قلوي', uses: 'الأسمدة الزراعية وأملاح البوتاسيوم.', life: 'نمو النباتات وعمل العضلات والأعصاب.' }, en: { name: 'Potassium', type: 'Alkali Metal', uses: 'Fertilizers & salts.', life: 'Crops & nerve/muscle health.' } },
+      { n: 20, s: 'Ca', r: 4, c: 2, cat: 'alkaline', ar: { name: 'الكالسيوم', type: 'قلوي أرضي', uses: 'الإسمنت والجص ومواد البناء.', life: 'الحجر الجيري والعظام والأسنان.' }, en: { name: 'Calcium', type: 'Alkaline Earth', uses: 'Cement & plaster.', life: 'Limestone, bones & teeth.' } },
+      { n: 21, s: 'Sc', r: 4, c: 3, cat: 'transition', ar: { name: 'السكانديوم', type: 'فلز انتقالي', uses: 'سبائك خفيفة للطائرات والدراجات.', life: 'معدات رياضية وهياكل خفيفة.' }, en: { name: 'Scandium', type: 'Transition Metal', uses: 'Lightweight alloys.', life: 'Sports gear & aerospace.' } },
+      { n: 22, s: 'Ti', r: 4, c: 4, cat: 'transition', ar: { name: 'التيتانيوم', type: 'فلز انتقالي', uses: 'الطائرات والزراعات الطبية والدهانات.', life: 'إطارات النظارات والزراعات الطبية.' }, en: { name: 'Titanium', type: 'Transition Metal', uses: 'Aircraft & medical implants.', life: 'Eyewear frames & implants.' } },
+      { n: 23, s: 'V', r: 4, c: 5, cat: 'transition', ar: { name: 'الفاناديوم', type: 'فلز انتقالي', uses: 'تقوية الفولاذ وبعض البطاريات.', life: 'أدوات صلبة ومقاومة للتآكل.' }, en: { name: 'Vanadium', type: 'Transition Metal', uses: 'High-strength steel.', life: 'Durable tools & batteries.' } },
+      { n: 24, s: 'Cr', r: 4, c: 6, cat: 'transition', ar: { name: 'الكروم', type: 'فلز انتقالي', uses: 'الفولاذ المقاوم للصدأ والطلاء اللامع.', life: 'أدوات المطبخ والصنابير اللامعة.' }, en: { name: 'Chromium', type: 'Transition Metal', uses: 'Stainless steel & chrome.', life: 'Kitchen fixtures & trim.' } },
+      { n: 25, s: 'Mn', r: 4, c: 7, cat: 'transition', ar: { name: 'المنغنيز', type: 'فلز انتقالي', uses: 'إنتاج الصلب وبعض البطاريات.', life: 'السبائك المعدنية والمغذيات الدقيقة.' }, en: { name: 'Manganese', type: 'Transition Metal', uses: 'Steel & dry batteries.', life: 'Alloys & trace minerals.' } },
+      { n: 26, s: 'Fe', r: 4, c: 8, cat: 'transition', ar: { name: 'الحديد', type: 'فلز انتقالي', uses: 'الفولاذ والجسور والمغناطيسات.', life: 'المنشآت والهيموغلوبين في الدم.' }, en: { name: 'Iron', type: 'Transition Metal', uses: 'Steel, bridges & magnets.', life: 'Structures & blood hemoglobin.' } },
+      { n: 27, s: 'Co', r: 4, c: 9, cat: 'transition', ar: { name: 'الكوبالت', type: 'فلز انتقالي', uses: 'بطاريات الليثيوم والمغناطيسات.', life: 'بطاريات الأجهزة والأصباغ الزرقاء.' }, en: { name: 'Cobalt', type: 'Transition Metal', uses: 'Batteries & magnets.', life: 'Device batteries & blue pigments.' } },
+      { n: 28, s: 'Ni', r: 4, c: 10, cat: 'transition', ar: { name: 'النيكل', type: 'فلز انتقالي', uses: 'السبائك المقاومة للصدأ والبطاريات.', life: 'العملات المعدنية وأدوات المطبخ.' }, en: { name: 'Nickel', type: 'Transition Metal', uses: 'Alloys & batteries.', life: 'Coins & stainless steel.' } },
+      { n: 29, s: 'Cu', r: 4, c: 11, cat: 'transition', ar: { name: 'النحاس', type: 'فلز انتقالي', uses: 'الأسلاك الكهربائية والمحركات.', life: 'كابلات الكهرباء والأجهزة المنزلية.' }, en: { name: 'Copper', type: 'Transition Metal', uses: 'Electrical wires & motors.', life: 'Wiring & electronics.' } },
+      { n: 30, s: 'Zn', r: 4, c: 12, cat: 'transition', ar: { name: 'الزنك', type: 'فلز انتقالي', uses: 'حماية الحديد من الصدأ والبطاريات.', life: 'الحديد المجلفن وكريمات الشمس.' }, en: { name: 'Zinc', type: 'Transition Metal', uses: 'Rust protection & batteries.', life: 'Galvanized metal & sunblock.' } },
+      { n: 31, s: 'Ga', r: 4, c: 13, cat: 'post', ar: { name: 'الغاليوم', type: 'بعد انتقالي', uses: 'أشباه الموصلات ومصابيح LED.', life: 'الإضاءة الحديثة والإلكترونيات.' }, en: { name: 'Gallium', type: 'Post-Transition', uses: 'Semiconductors & LEDs.', life: 'LEDs & modern electronics.' } },
+      { n: 32, s: 'Ge', r: 4, c: 14, cat: 'metalloid', ar: { name: 'الجرمانيوم', type: 'شبه فلز', uses: 'الألياف البصرية والبصريات.', life: 'كاميرات الأشعة تحت الحمراء والألياف.' }, en: { name: 'Germanium', type: 'Metalloid', uses: 'Fiber optics & lenses.', life: 'Infrared optics & fibers.' } },
+      { n: 33, s: 'As', r: 4, c: 15, cat: 'metalloid', ar: { name: 'الزرنيخ', type: 'شبه فلز', uses: 'بعض أشباه الموصلات المتخصصة.', life: 'تطبيقات صناعية محدودة بدقة.' }, en: { name: 'Arsenic', type: 'Metalloid', uses: 'Specialty semiconductors.', life: 'Controlled industrial uses.' } },
+      { n: 34, s: 'Se', r: 4, c: 16, cat: 'nonmetal', ar: { name: 'السيلينيوم', type: 'لافلز', uses: 'الخلايا الضوئية والزجاج.', life: 'تلوين الزجاج وبعض المستحضرات.' }, en: { name: 'Selenium', type: 'Nonmetal', uses: 'Photocells & glass.', life: 'Glass tinting & trace nutrients.' } },
+      { n: 35, s: 'Br', r: 4, c: 17, cat: 'nonmetal', ar: { name: 'البروم', type: 'لافلز • سائل', uses: 'مثبطات اللهب والكواشف.', life: 'مواد السلامة والمختبرات.' }, en: { name: 'Bromine', type: 'Nonmetal', uses: 'Flame retardants.', life: 'Safety & lab chemicals.' } },
+      { n: 36, s: 'Kr', r: 4, c: 18, cat: 'noble', ar: { name: 'الكريبتون', type: 'غاز نبيل', uses: 'مصابيح التصوير والإضاءة الخاصة.', life: 'إضاءة متخصصة وتصوير عالي الدقة.' }, en: { name: 'Krypton', type: 'Noble Gas', uses: 'Specialty lamps & flashes.', life: 'High-intensity lighting.' } },
+
+      { n: 37, s: 'Rb', r: 5, c: 1, cat: 'alkali', ar: { name: 'الروبيديوم', type: 'فلز قلوي', uses: 'الساعات الذرية والأبحاث.', life: 'أنظمة توقيت فائقة الدقة.' }, en: { name: 'Rubidium', type: 'Alkali Metal', uses: 'Atomic clocks & research.', life: 'Precision timing systems.' } },
+      { n: 38, s: 'Sr', r: 5, c: 2, cat: 'alkaline', ar: { name: 'السترونتيوم', type: 'قلوي أرضي', uses: 'الألعاب النارية الحمراء والمغناطيسات.', life: 'ألوان اللهب الحمراء وبعض السيراميك.' }, en: { name: 'Strontium', type: 'Alkaline Earth', uses: 'Red fireworks & magnets.', life: 'Red flares & ceramics.' } },
+      { n: 47, s: 'Ag', r: 5, c: 11, cat: 'transition', ar: { name: 'الفضة', type: 'فلز انتقالي نبيل', uses: 'الإلكترونيات والمرايا والمجوهرات.', life: 'الموصلات الدقيقة والحُلي.' }, en: { name: 'Silver', type: 'Transition Metal', uses: 'Electronics, mirrors & jewelry.', life: 'Fine contacts & jewelry.' } },
+      { n: 50, s: 'Sn', r: 5, c: 14, cat: 'post', ar: { name: 'القصدير', type: 'بعد انتقالي', uses: 'لحام الدوائر والبرونز والتغليف.', life: 'لحام الإلكترونيات وعلب الطعام.' }, en: { name: 'Tin', type: 'Post-Transition', uses: 'Solder, bronze & cans.', life: 'Circuit soldering & food cans.' } },
+      { n: 53, s: 'I', r: 5, c: 17, cat: 'nonmetal', ar: { name: 'اليود', type: 'لافلز • هالوجين', uses: 'المطهرات الطبية والاختبارات.', life: 'الملح اليودي وصحة الغدة الدرقية.' }, en: { name: 'Iodine', type: 'Nonmetal', uses: 'Antiseptics & tests.', life: 'Iodized salt & thyroid health.' } },
+      { n: 54, s: 'Xe', r: 5, c: 18, cat: 'noble', ar: { name: 'الزينون', type: 'غاز نبيل', uses: 'مصابيح السيارات القوية والتخدير.', life: 'إضاءة المركبات المتطورة.' }, en: { name: 'Xenon', type: 'Noble Gas', uses: 'Headlamps & imaging.', life: 'Bright automotive lamps.' } },
+
+      { n: 55, s: 'Cs', r: 6, c: 1, cat: 'alkali', ar: { name: 'السيزيوم', type: 'فلز قلوي', uses: 'الساعات الذرية القياسية.', life: 'معيار الزمن العالمي الدقيق.' }, en: { name: 'Cesium', type: 'Alkali Metal', uses: 'Atomic time standards.', life: 'Global precision timekeeping.' } },
+      { n: 56, s: 'Ba', r: 6, c: 2, cat: 'alkaline', ar: { name: 'الباريوم', type: 'قلوي أرضي', uses: 'التصوير الطبي بالأشعة والدهانات.', life: 'فحوصات الأشعة والتطبيقات الصناعية.' }, en: { name: 'Barium', type: 'Alkaline Earth', uses: 'Medical imaging & coatings.', life: 'X-ray contrast & industry.' } },
+      { n: 78, s: 'Pt', r: 6, c: 10, cat: 'transition', ar: { name: 'البلاتين', type: 'فلز انتقالي نبيل', uses: 'محولات العوادم والمختبرات والمجوهرات.', life: 'تنقية العوادم والمجوهرات الراقية.' }, en: { name: 'Platinum', type: 'Transition Metal', uses: 'Catalysts & jewelry.', life: 'Emissions control & fine jewelry.' } },
+      { n: 79, s: 'Au', r: 6, c: 11, cat: 'transition', ar: { name: 'الذهب', type: 'فلز انتقالي نبيل', uses: 'الدوائر الإلكترونية والمجوهرات.', life: 'الهواتف والأجهزة الدقيقة والحُلي.' }, en: { name: 'Gold', type: 'Transition Metal', uses: 'Microelectronics & jewelry.', life: 'Devices, contacts & jewelry.' } },
+      { n: 80, s: 'Hg', r: 6, c: 12, cat: 'transition', ar: { name: 'الزئبق', type: 'فلز انتقالي سائل', uses: 'أجهزة القياس الخاصة بحذر.', life: 'فلز سائل يتطلب أماناً صارماً.' }, en: { name: 'Mercury', type: 'Transition Metal', uses: 'Specialized sensors.', life: 'Liquid metal under strict safety.' } },
+      { n: 82, s: 'Pb', r: 6, c: 14, cat: 'post', ar: { name: 'الرصاص', type: 'بعد انتقالي', uses: 'بطاريات المركبات والوقاية من الإشعاع.', life: 'بطاريات السيارات والدروع الواقية.' }, en: { name: 'Lead', type: 'Post-Transition', uses: 'Batteries & shielding.', life: 'Vehicle batteries & shielding.' } },
+      { n: 86, s: 'Rn', r: 6, c: 18, cat: 'noble', ar: { name: 'الرادون', type: 'غاز نبيل', uses: 'أبحاث النشاط الإشعاعي.', life: 'يُراقب في التربة والمباني للسلامة.' }, en: { name: 'Radon', type: 'Noble Gas', uses: 'Radiation research.', life: 'Monitored indoors for safety.' } },
+
+      { n: 87, s: 'Fr', r: 7, c: 1, cat: 'alkali', ar: { name: 'الفرنسيوم', type: 'فلز قلوي مشع', uses: 'الأبحاث الفيزيائية النووية فقط.', life: 'نادر جداً وقصير العمر في الطبيعة.' }, en: { name: 'Francium', type: 'Alkali Metal', uses: 'Nuclear physics research.', life: 'Extremely rare & short-lived.' } },
+      { n: 88, s: 'Ra', r: 7, c: 2, cat: 'alkaline', ar: { name: 'الراديوم', type: 'قلوي أرضي مشع', uses: 'أبحاث الإشعاع التاريخية والعلمية.', life: 'عنصر مشع نادر في الخامات.' }, en: { name: 'Radium', type: 'Alkaline Earth', uses: 'Scientific radiation studies.', life: 'Rare radioactive mineral trace.' } }
+    ];
+
+    const elementModal = document.getElementById('elementModal');
+    const elementModalCard = document.getElementById('elementModalCard');
+    const closeElementModalBtn = document.getElementById('closeElementModalBtn');
+
+    function openElementPopup(num) {
+      const el = ptElements.find(item => item.n === num);
+      if (!el) return;
+
+      const badge = document.getElementById('elModalBadge');
+      badge.className = `w-14 h-14 rounded-2xl cat-${el.cat} text-white flex flex-col items-center justify-center shadow-md shrink-0`;
+
+      document.getElementById('elModalNumTop').textContent = el.n;
+      document.getElementById('elModalNum').textContent = el.n;
+      document.getElementById('elModalSymbol').textContent = el.s;
+      document.getElementById('elModalName').textContent = el[currentLang].name;
+      document.getElementById('elModalType').textContent = el[currentLang].type;
+      document.getElementById('elModalUses').textContent = el[currentLang].uses;
+      document.getElementById('elModalLife').textContent = el[currentLang].life;
+
+      elementModal.classList.remove('pointer-events-none', 'opacity-0');
+      elementModal.classList.add('opacity-100');
+      elementModalCard.classList.remove('scale-95');
+      elementModalCard.classList.add('scale-100');
+    }
+
+    function closeElementPopup() {
+      elementModal.classList.add('opacity-0', 'pointer-events-none');
+      elementModal.classList.remove('opacity-100');
+      elementModalCard.classList.add('scale-95');
+      elementModalCard.classList.remove('scale-100');
+    }
+
+    closeElementModalBtn.addEventListener('click', closeElementPopup);
+    elementModal.addEventListener('click', e => {
+      if (e.target === elementModal) closeElementPopup();
+    });
+
+    function renderPeriodicTable() {
+      const grid = document.getElementById('periodicGrid');
+      grid.innerHTML = '';
+
+      const posMap = new Map();
+      ptElements.forEach(el => posMap.set(`${el.r}-${el.c}`, el));
+
+      for (let r = 1; r <= 7; r++) {
+        for (let c = 1; c <= 18; c++) {
+          const el = posMap.get(`${r}-${c}`);
+          if (el) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `pt-cell cat-${el.cat}`;
+            btn.setAttribute('data-num', el.n);
+            btn.title = `${el.s} — ${el[currentLang].name} (${el.n})`;
+            btn.innerHTML = `
+              <span class="text-[6px] sm:text-[7.5px] font-bold opacity-85">${el.n}</span>
+              <span class="text-[9.5px] sm:text-xs font-black">${el.s}</span>
+            `;
+            btn.addEventListener('click', () => openElementPopup(el.n));
+            grid.appendChild(btn);
+          } else {
+            const spacer = document.createElement('div');
+            spacer.className = 'pt-empty';
+            grid.appendChild(spacer);
+          }
+        }
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const isAr = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+      });
+      document.querySelectorAll('.lang-label').forEach(el => {
+        el.textContent = isAr ? 'EN' : 'عربي';
+      });
+
+      renderPeriodicTable();
+    }
+
+    document.querySelectorAll('.lang-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+      });
+    });
+
+    const infoModal = document.getElementById('infoModal');
+    const infoModalCard = document.getElementById('infoModalCard');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openInfoModal(key) {
+      const data = modalData[key];
+      if (!data) return;
+      document.getElementById('modalIcon').textContent = data.icon;
+      document.getElementById('modalFormula').textContent = data.formula;
+      document.getElementById('modalTitle').textContent = data[currentLang].title;
+      document.getElementById('modalCategory').textContent = data[currentLang].cat;
+      document.getElementById('modalDesc').textContent = data[currentLang].desc;
+
+      infoModal.classList.remove('pointer-events-none', 'opacity-0');
+      infoModal.classList.add('opacity-100');
+      infoModalCard.classList.remove('scale-95');
+      infoModalCard.classList.add('scale-100');
+    }
+
+    function closeInfoModal() {
+      infoModal.classList.add('opacity-0', 'pointer-events-none');
+      infoModal.classList.remove('opacity-100');
+      infoModalCard.classList.add('scale-95');
+      infoModalCard.classList.remove('scale-100');
+    }
+
+    closeModalBtn.addEventListener('click', closeInfoModal);
+    infoModal.addEventListener('click', e => { if (e.target === infoModal) closeInfoModal(); });
+    document.getElementById('supernovaCard').addEventListener('click', () => openInfoModal('supernova'));
+    document.querySelectorAll('.where-card').forEach(card => {
+      card.addEventListener('click', () => openInfoModal(card.getAttribute('data-item')));
+    });
+
+    const pageHome = document.getElementById('page-home');
+    const pageExplore = document.getElementById('page-explore');
+    const goToExploreBtn = document.getElementById('goToExploreBtn');
+    const backToHomeBtn = document.getElementById('backToHomeBtn');
+    const backHomeBottomBtn = document.getElementById('backHomeBottomBtn');
+
+    function showPage(pageName) {
+      if (pageName === 'explore') {
+        pageHome.classList.remove('active');
+        setTimeout(() => {
+          pageHome.style.display = 'none';
+          pageExplore.style.display = 'block';
+          requestAnimationFrame(() => pageExplore.classList.add('active'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 120);
+      } else {
+        pageExplore.classList.remove('active');
+        setTimeout(() => {
+          pageExplore.style.display = 'none';
+          pageHome.style.display = 'block';
+          requestAnimationFrame(() => pageHome.classList.add('active'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 120);
+      }
+    }
+
+    goToExploreBtn.addEventListener('click', () => showPage('explore'));
+    backToHomeBtn.addEventListener('click', () => showPage('home'));
+    backHomeBottomBtn.addEventListener('click', () => showPage('home'));
+
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerPanel = document.getElementById('drawerPanel');
+    const openDrawerBtns = document.querySelectorAll('.open-drawer-btn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const drawerNavBtns = document.querySelectorAll('.drawer-nav-btn');
+
+    function openDrawer() {
+      drawerOverlay.classList.remove('pointer-events-none', 'opacity-0');
+      drawerOverlay.classList.add('opacity-100');
+      drawerPanel.classList.remove('closed');
+    }
+
+    function closeDrawer() {
+      drawerOverlay.classList.add('opacity-0', 'pointer-events-none');
+      drawerOverlay.classList.remove('opacity-100');
+      drawerPanel.classList.add('closed');
+    }
+
+    openDrawerBtns.forEach(btn => btn.addEventListener('click', openDrawer));
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', (e) => {
+      if (e.target === drawerOverlay) closeDrawer();
+    });
+
+    drawerNavBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-nav');
+        showPage(target);
+        closeDrawer();
+      });
+    });
+
+    renderPeriodicTable();
+  </script>
+</body>
+</html>
